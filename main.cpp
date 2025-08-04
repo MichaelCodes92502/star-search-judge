@@ -36,7 +36,7 @@ double calcAverage(double totalScore, int count, double minScore, double maxScor
 }
 
 int main() {
-    std::cout << "Welcome to the Star Search scoring program!" << std::endl;
+    std::cout << "This is the Star Search scoring program!" << std::endl;
 
     // This get the first judge's score
     double score = GetScore();

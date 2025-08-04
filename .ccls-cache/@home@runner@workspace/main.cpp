@@ -1,21 +1,23 @@
 #include <iostream>
-#include <iomainip>
+#include <iomanip>
 
 //this is the function to get a true/valid score anywhere from 0-10 from the input.
-double GetScore()  
-double score;
-while (true)
-  std:: << "Enter a score between 0 and 10: ";
-  std::cin >> score;
+double GetScore() {
+    double score;
+    while (true) {
+        std::cout << "Enter a score between 0 and 10: ";
+        std::cin >> score;
 
-// validates the input seeing if its 0-10, then discards any not needed information
-if std::cin.fail() || score < 0 ||
-  std::cin.clear();
-std::cin.ignore(10000, '\n'
-  
-  std::cout<< "Invalid score. Try again with values 0-10.\n";
-} else
-return score;
+        // validates the input seeing if its 0-10, then discards any not needed information
+        if (std::cin.fail() || score < 0 || score > 10) {
+            std::cin.clear();
+            std::cin.ignore(10000, '\n');
+            std::cout << "Invalid score. Try again with values 0-10.\n";
+        } else {
+            return score;
+        }
+    }
+}
 
 // Function to check if value1 is less than or equal to value2
 bool isLower(double value1, double value2) {
@@ -34,17 +36,17 @@ double calcAverage(double totalScore, int count, double minScore, double maxScor
 }
 
 int main() {
-    std::cout << "Welcome to the Star Search scoring program!" << std::endl;
+    std::cout << "This is the Star Search scoring program!" << std::endl;
 
     // This get the first judge's score
-    double score = getScore();
+    double score = GetScore();
     double minScore = score;
     double maxScore = score;
     double totalScore = score;
 
     // Something sort of similar to retrieve  scores from remaining four judges
     for (int i = 0; i < 4; ++i) {
-        score = getScore();
+        score = GetScore();
         totalScore += score;
         if (isLower(score, minScore)) {
             minScore = score;
@@ -55,7 +57,7 @@ int main() {
     }
 
     // finally the average score after dropping the highest and lowest
-    double average = calcAverage(totalScore, 5, minScore, maxScore); (also prints)
+    double average = calcAverage(totalScore, 5, minScore, maxScore);
 
     // Display the final score with two decimal places
     std::cout << "The final score is: " << std::fixed << std::setprecision(2) << average << std::endl;
